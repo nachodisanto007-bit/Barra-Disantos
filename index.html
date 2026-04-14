@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignacio Disanto | Bartender Profesional</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --negro: #0a0a0a;
+            --dorado: #c5a059;
+            --borravino: #630d16;
+            --gris-claro: #e0e0e0;
+            --blanco: #ffffff;
+            --transicion: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--negro); }
+        ::-webkit-scrollbar-thumb { background: var(--dorado); border-radius: 10px; }
+
+        /* --- Globales --- */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--dorado);
+            color: var(--negro);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: var(--transicion);
+            border: 1px solid var(--dorado);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--dorado);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 0 5%;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--dorado); }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transicion);
+        }
+        .nav-links a:hover { color: var(--dorado); }
+
+        /* --- Hero --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content h1 { font-size: 4rem; margin-bottom: 10px; }
+        .hero-content p { font-size: 1.5rem; margin-bottom: 30px; letter-spacing: 2px; }
+
+        /* --- Sobre Mí --- */
+        #about { padding: 100px 0; background: #0f0f0f; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text h2 { margin-bottom: 20px; font-size: 2.5rem; }
+        .badge { color: var(--borravino); font-weight: 600; font-size: 1.1rem; }
+        .experience-box { margin-top: 30px; border-left: 3px solid var(--dorado); padding-left: 20px; }
+
+        /* --- Carta de Cócteles --- */
+        #menu { padding: 100px 0; background: var(--negro); }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .cocktail-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            transition: var(--transicion);
+        }
+        .cocktail-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dorado);
+            background: linear-gradient(145deg, #1a1a1a, #2a1013);
+        }
+        .cocktail-card i { font-size: 2rem; color: var(--dorado); margin-bottom: 15px; }
+        .cocktail-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--blanco); font-family: 'Poppins', sans-serif;}
+
+        .menu-note {
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            color: var(--dorado);
+            opacity: 0.8;
+        }
+
+        /* --- Servicios --- */
+        #services { padding: 100px 0; background: #0f0f0f; }
+        .services-container { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; }
+        .service-item {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(99, 13, 22, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .service-item i { font-size: 3rem; color: var(--dorado); margin-bottom: 20px; }
+
+        /* --- Contacto --- */
+        #contact { padding: 100px 0; background: var(--negro); }
+        .contact-content { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-info { display: flex; flex-direction: column; justify-content: center; }
+        .info-item { display: flex; align-items: center; margin-bottom: 25px; }
+        .info-item i { font-size: 1.5rem; color: var(--dorado); margin-right: 15px; width: 30px; }
+        .info-item a { color: white; text-decoration: none; transition: var(--transicion); }
+        .info-item a:hover { color: var(--dorado); }
+
+        .contact-form { background: #1a1a1a; padding: 30px; border-radius: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--dorado); font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+        .form-group input:focus { border-color: var(--dorado); }
+
+        /* --- Footer --- */
+        footer { padding: 50px 0; text-align: center; border-top: 1px solid #222; }
+        .social-links { margin-bottom: 20px; }
+        .social-links a { color: var(--dorado); font-size: 1.8rem; margin: 0 15px; transition: var(--transicion); }
+        .social-links a:hover { color: var(--blanco); transform: translateY(-5px); display: inline-block; }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-content { grid-template-columns: 1fr; }
+            .contact-info { order: 2; }
+            .contact-form { order: 1; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Ignacio Disanto</div>
+        <ul class="nav-links">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#about">Sobre Mí</a></li>
+            <li><a href="#menu">Carta</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <p>MIXOLOGÍA EXCLUSIVA</p>
+            <h1>IGNACIO DISANTO</h1>
+            <p style="font-size: 1.2rem; color: var(--dorado);">Bartender Profesional de Eventos</p>
+            <!-- Enlace directo a WhatsApp -->
+            <a href="https://wa.me/5491162030202" target="_blank" class="btn"><i class="fab fa-whatsapp"></i> Contratar ahora</a>
+        </div>
+    </section>
+
+    <!-- Sobre Mí --> 
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="Caipiroska.jpg" alt="Bartender" style="width: 100%; border-radius: 10px; filter: grayscale(30%); border: 2px solid var(--dorado);">
+                </div>
+                <div class="about-text">
+                    <p class="badge">19 Años de Energía & Talento</p>
+                    <h2>Pasión por la coctelería</h2>
+                    <p>Con 2 años de experiencia técnica y creativa, me especializo en elevar la experiencia de barras en eventos privados. Mi enfoque combina la elegancia de la coctelería clásica con la frescura de las nuevas tendencias.</p>
+                    
+                    <div class="experience-box">
+                        <h3>Experiencia Destacada</h3>
+                        <p>• Eventos Privados de Alto Nivel</p>
+                        <p>• Areia Venue</p>
+                        <p>• Casamientos</p>
+                        <p>• Cumpleaños</p>
+                        <p>• Eventos de Chandon</p>
+                        <p>• Tortugas Country Club</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carta de Cócteles -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Carta</h2>
+                <p>Una selección premium para cada paladar</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="cocktail-card"><i class="fas fa-glass-whiskey"></i><h3>Garibaldi</h3></div>
+                <div class="cocktail-card"><i class="fas fa-leaf"></i><h3>Cynar Julep</h3></div>
+                <div class="cocktail-card"><i class="fas fa-glass-cheers"></i><h3>Fernet con Coca</h3></div>
+                <div class="cocktail-card"><i class="fas fa-cocktail"></i><h3>Gin Tropical</h3></div>
+                <div class="cocktail-card"><i class="fas fa-wine-glass"></i><h3>Gin Tonic</h3></div>
+                <div class="cocktail-card"><i class="fas fa-star"></i><h3>ICONIC</h3></div>
+                <div class="cocktail-card"><i class="fas fa-glass-martini"></i><h3>Cuba Libre</h3></div>
+                <div class="cocktail-card"><i class="fas fa-ice-cream"></i><h3>Caipiroska</h3></div>
+                <div class="cocktail-card"><i class="fas fa-lemon"></i><h3>Caipirinha</h3></div>
+                <div class="cocktail-card"><i class="fas fa-apple-alt"></i><h3>Caipi Frutos Rojos</h3></div>
+                <div class="cocktail-card"><i class="fas fa-wine-bottle"></i><h3>Vermouth</h3></div>
+                <div class="cocktail-card"><i class="fas fa-flask"></i><h3>New Penicillin</h3></div>
+                <div class="cocktail-card"><i class="fas fa-glass-whiskey"></i><h3>Tom Collins</h3></div>
+                <div class="cocktail-card"><i class="fas fa-circle"></i><h3>Negroni</h3></div>
+            </div>
+
+            <p class="menu-note"> * La carta es totalmente flexible: se pueden agregar, quitar o cambiar tragos avisando con anticipación.</p>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servicio de Barra Premium</h2>
+            </div>
+            <div class="services-container">
+                <div class="service-item">
+                    <i class="fas fa-tools"></i>
+                    <h3>Equipamiento</h3>
+                    <p>Herramientas profesionales de barman para una ejecución perfecta.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Profesionalismo</h3>
+                    <p>Puntualidad, presencia y atención personalizada para tus invitados.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-list-alt"></i>
+                    <h3>Asesoramiento</h3>
+                    <p>Ayuda en la compra de insumos y diseño de la carta según el evento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Reserva tu Fecha</h2>
+                <p>Hablemos directamente para coordinar tu próximo evento</p>
+            </div>
+            <div class="contact-content">
+                
+                <!-- Datos de contacto directos -->
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/5491162030202" target="_blank">+54 9 11 6203-0202</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:nachodisanto007@gmail.com">nachodisanto007@gmail.com</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/lleoneld?igsh=dzZ1ZWg3ZWFqZzJm&utm_source=qr" target="_blank">@lleoneld</a>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <form class="contact-form" id="bookingForm">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="formName" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Evento</label>
+                        <input type="text" id="formEvent" placeholder="Ej. Cumpleaños, Fiesta Privada" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea id="formMessage" rows="3" placeholder="Contame sobre tu evento..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar consulta</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/lleoneld?igsh=dzZ1ZWg3ZWFqZzJm&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/5491162030202" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:nachodisanto007@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2026 - Ignacio Disanto | Bartender Profesional</p>
+        </div>
+    </footer>
+
+    <script>
+        // Manejo del formulario para enviar a WhatsApp
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const event = document.getElementById('formEvent').value;
+            const message = document.getElementById('formMessage').value;
+            
+            // Crear link de WhatsApp con el mensaje pre-armado
+            const whatsappUrl = `https://wa.me/5491162030202?text=Hola Nacho! Mi nombre es ${name}. Te consulto por un evento: ${event}. ${message}`;
+            
+            // Abrir WhatsApp en pestaña nueva
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Cambio de color del navbar al hacer scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = '#0a0a0a';
+                nav.style.padding = '10px 5%';
+            } else {
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+                nav.style.padding = '0 5%';
+            }
+        });
+    </script>
+</body>
+</html>
